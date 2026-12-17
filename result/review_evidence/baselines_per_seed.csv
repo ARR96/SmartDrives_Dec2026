@@ -1,0 +1,22 @@
+method,seed,attack_mode,honest_frr_pct,attack_rejection_pct
+FLGMM [23],42,mismatched_pair,14.285714285714286,33.333333333333336
+ProFL [24],42,mismatched_pair,14.285714285714286,33.333333333333336
+Bai et al. [27],42,mismatched_pair,0.0,0.0
+Hu et al. [28],42,mismatched_pair,21.428571428571427,0.0
+FedRepu [5],42,mismatched_pair,14.285714285714286,33.333333333333336
+Linear check [33],42,mismatched_pair,100.0,100.0
+PhyFed (All Gates ON),42,mismatched_pair,100.0,100.0
+FLGMM [23],123,mismatched_pair,21.428571428571427,33.333333333333336
+ProFL [24],123,mismatched_pair,14.285714285714286,33.333333333333336
+Bai et al. [27],123,mismatched_pair,0.0,0.0
+Hu et al. [28],123,mismatched_pair,14.285714285714286,0.0
+FedRepu [5],123,mismatched_pair,14.285714285714286,33.333333333333336
+Linear check [33],123,mismatched_pair,100.0,100.0
+PhyFed (All Gates ON),123,mismatched_pair,100.0,100.0
+FLGMM [23],2026,mismatched_pair,21.428571428571427,33.333333333333336
+ProFL [24],2026,mismatched_pair,14.285714285714286,33.333333333333336
+Bai et al. [27],2026,mismatched_pair,0.0,0.0
+Hu et al. [28],2026,mismatched_pair,7.142857142857143,33.333333333333336
+FedRepu [5],2026,mismatched_pair,14.285714285714286,33.333333333333336
+Linear check [33],2026,mismatched_pair,100.0,100.0
+PhyFed (All Gates ON),2026,mismatched_pair,100.0,100.0

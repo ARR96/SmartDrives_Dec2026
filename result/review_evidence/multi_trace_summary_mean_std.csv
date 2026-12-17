@@ -1,0 +1,3 @@
+hids_state,stale_detection_pct_mean,stale_detection_pct_std,honest_frr_pct_mean,honest_frr_pct_std,healing_frr_pct_mean,healing_frr_pct_std,missed_stale_pct_mean,missed_stale_pct_std
+ON,48.95772942596414,43.31327290946366,0.007492176236893787,0.017015448532944698,0.0,0.0,51.042270574035854,43.31327290946366
+OFF,0.0,0.0,0.0,0.0,0.0,0.0,100.0,0.0

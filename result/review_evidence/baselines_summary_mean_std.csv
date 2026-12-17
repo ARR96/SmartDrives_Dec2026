@@ -1,0 +1,8 @@
+method,attack_mode,honest_frr_pct_mean,honest_frr_pct_std,attack_rejection_pct_mean,attack_rejection_pct_std
+FLGMM [23],mismatched_pair,19.047619047619047,4.123930494211611,33.333333333333336,0.0
+ProFL [24],mismatched_pair,14.285714285714286,0.0,33.333333333333336,0.0
+Bai et al. [27],mismatched_pair,0.0,0.0,0.0,0.0
+Hu et al. [28],mismatched_pair,14.285714285714285,7.142857142857142,11.111111111111112,19.245008972987527
+FedRepu [5],mismatched_pair,14.285714285714286,0.0,33.333333333333336,0.0
+Linear check [33],mismatched_pair,100.0,0.0,100.0,0.0
+PhyFed (All Gates ON),mismatched_pair,100.0,0.0,100.0,0.0
