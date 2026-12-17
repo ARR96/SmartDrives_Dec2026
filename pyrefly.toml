@@ -1,0 +1,5 @@
+# Pyrefly configuration for PhyFed
+# The project root (this folder) is the import root, so `import src.xxx` resolves.
+search-path = ["."]
+python-version = "3.12"
+python-interpreter-path = "C:/Users/resea/AppData/Local/Programs/Python/Python312/python.exe"
