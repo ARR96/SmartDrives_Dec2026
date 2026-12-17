@@ -1,0 +1,118 @@
+# PhyFed: Physics-Keyed Federated Learning Configuration
+seed: 42
+device: "auto" # "auto", "cuda", or "cpu"
+
+# Bearing & Motor Drive Geometry (6203 bearing + 4-pole-pair PMSM, Section 3.1)
+physics:
+  num_balls: 8                  # Z
+  ball_diameter_mm: 6.75        # D_b
+  pitch_diameter_mm: 28.55      # D_p
+  pole_pairs: 4                 # p
+  inverter_freq_hz: 16000.0
+  sampling_rate_hz: 64000.0     # Paderborn 64 kHz
+  order_tolerance: 0.02         # delta_o
+  carrier_bands: 8              # B
+  carrier_freq_range_hz: [2500.0, 14500.0]
+  ball_slip_std: 0.015          # s_j in [0.01, 0.02]
+  impulse_decay_s: 0.0025       # T_r
+
+# Preprocessing (Section 4 & 6.1)
+preprocessing:
+  window_revolutions: 50        # 50 shaft revolutions
+  angular_samples: 4096         # L_s = 4096 samples per segment
+  arx_order_y: 12               # p_a
+  arx_order_u: 4                # p_b
+  committed_segments_1500: 40
+  opened_segments_1500: 20
+  committed_segments_900: 20
+  opened_segments_900: 10
+  fault_classes:
+    - "Healthy"
+    - "Outer Race"
+    - "Inner Race"
+    - "Combined Damage"
+
+# Model Architecture (Section 6.1)
+model:
+  num_classes: 4
+  cnn_channels: [32, 64]
+  gru_hidden_size: 96
+  gru_layers: 1
+  embedding_dim: 128
+  dropout: 0.15
+
+# KLCC (Section 4.4 & Table 3)
+klcc:
+  probe_orders_count: 4
+  decoy_orders_count: 8
+  candidate_decoys_count: 60
+  alpha_null: 0.01              # Eq. (10): independent-Gaussian decoy null level
+  tau_sh: 0.20                  # Eq. (13): shaft-order coherence threshold
+  zeta: 3.0                     # Eq. (13): Fisher-z profile deviation threshold e_k <= zeta
+  decoy_quantile: 0.95          # Eq. (10): 1 - alpha quantile baseline for excess coherence z_b(o)
+  sigma_floor: 0.08             # Eq. (13): minimum std floor for Fisher-z normalization
+  lambda_klcc: 0.35             # lambda_1 in Eq. (11)
+  lambda_contrastive: 0.25      # lambda_2 in Eq. (11)
+  temperature: 0.10             # tau_0 in Eq. (11)
+
+# IKFA (Section 4.5 & Table 3)
+ikfa:
+  audited_classes: [1, 2]       # Outer Race (1), Inner Race (2)
+  amplitude_levels: [0.1, 0.325, 0.55, 0.775, 1.0]
+  num_server_windows: 64        # |Q_h|
+  theta_rho: 0.50               # dose-response Spearman threshold
+  theta_psi: 0.25               # selectivity threshold (calibrated)
+  theta_chi: 0.30               # sham response threshold
+
+# HIDS (Section 4.6 & Table 3)
+hids:
+  num_particles: 500            # N_p
+  freeze_window: 30             # W
+  alpha_g: 0.05                 # Eq. (18, 20): Gamma degradation shape rate per unit time
+  beta_g: 1.0                   # Eq. (18, 20): Gamma rate parameter
+  phi_h: 0.92                   # Eq. (18): Healing AR(1) persistence
+  sigma_eps: 0.12               # Eq. (19): Measurement noise std
+  sigma_eta: 0.10               # Eq. (18, 19): Healing innovation std
+  d_star: 0.50                  # Eq. (18): Propagation onset level d*
+  alpha_z: 0.05                 # Eq. (20): Freeze-test lower quantile alpha_Z
+  lower_quantile: 0.05          # Eq. (19): Lower-quantile damage estimate d_lo (5th percentile)
+  hi_offset: 0.25               # Eq. (19): Link function intercept phi(d) = hi_offset + d
+  ess_threshold_ratio: 0.50     # SMC systematic resampling threshold (ESS < ratio * N_p)
+  tau_f: 2.50                   # Eq. (19): Reversal threshold (calibrated)
+
+# Baselines (Section 6.1)
+baselines:
+  flgmm_sigma_k: 2.0            # FLGMM [23] Shewhart limit mu + k*sigma
+  profl_sigma_k: 1.5            # ProFL [24] median + k*std
+  bai_sigma_k: 1.3              # Bai et al. [27] median + k*std
+  hu_sigma_k: 1.4               # Hu et al. [28] median + k*std
+  fedrepu_ema: 0.7              # FedRepu [5] reputation EMA decay
+  fedrepu_sigma_k: 1.2          # FedRepu [5] median - k*std
+  linear_tol: 0.35              # Linear torque-current check [33] energy ratio tolerance
+  rms_tol: 0.05                 # Raw RMS monotonicity tolerance (heuristic baseline)
+
+# Calibration (Section 4.7 & Table 3)
+calibration:
+  alpha_k: 0.01
+  alpha_a: 0.01
+  alpha_f: 0.01
+  num_calib_rounds: 300
+
+# Federated Learning & DSPFL (Section 4.2 & 6.1)
+federated:
+  num_rounds: 60
+  local_epochs: 3
+  batch_size: 32
+  client_lr: 0.0015
+  weight_decay: 0.0001
+  server_lr: 0.002
+  server_lr_decay: 0.985
+  num_clients: 17               # Paderborn fold training clients
+  attack_fraction: 0.20
+
+# Paths
+paths:
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  checkpoints: "checkpoints"
+  results: "results"

@@ -1,0 +1,15 @@
+rounds: 60
+local_epochs: 3
+batch_size: 32
+folds: 5
+seeds: [42, 123, 2026]
+alpha_budget: [0.01, 0.01, 0.01]
+segment_revolutions: 50
+angular_samples: 4096
+carrier_bands: 8
+probe_orders: 4
+secret_decoys: 8
+candidate_decoys: 60
+audit_amplitudes: [0.1, 0.325, 0.55, 0.775, 1.0]
+freeze_window_records: 30
+particles: 500
