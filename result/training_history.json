@@ -1,0 +1,16 @@
+[
+  {
+    "round": 1,
+    "num_admitted": 0,
+    "num_clients": 17,
+    "eta_g": 0.002,
+    "accuracy": 0.16666666666666666,
+    "precision": 0.041666666666666664,
+    "recall": 0.25,
+    "macro_f1": 0.07142857142857142,
+    "macro_auroc": 0.16666666666666666,
+    "auroc_healthy_vs_damaged": 0.0,
+    "auroc_artificial": 0.5,
+    "auroc_real": 0.0
+  }
+]
